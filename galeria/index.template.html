@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personagens | Paradise</title>
+  <style>/* GALERIA_CSS */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Paradise</div>
+    <h1 class="masthead-context">Galeria 3D</h1>
+  </header>
+
+  <main class="shell">
+    <div class="gallery">
+      <section class="viewport" aria-label="Visualizador 3D">
+        <div class="stage" id="stage">
+          <span class="stage-type" id="viewer-type">Vista interativa</span>
+          <img class="still" id="preview" alt="Prévia de Severino" hidden>
+          <p class="status" id="status" role="status" hidden></p>
+          <noscript><p class="status">Ative o JavaScript para explorar os modelos em 3D.</p></noscript>
+        </div>
+        <div class="toolbar">
+          <div class="views" role="group" aria-label="Vistas do personagem">
+            <button type="button" data-view="front" disabled>Frente</button>
+            <button type="button" data-view="side" disabled>Lado</button>
+            <button type="button" data-view="back" disabled>Costas</button>
+          </div>
+          <span class="help" id="viewer-help">Arraste para girar · Role ou faça pinça para dar zoom</span>
+          <button type="button" id="reset" disabled>Redefinir</button>
+        </div>
+      </section>
+
+      <aside class="collection" aria-label="Seleção de personagens">
+        <div class="collection-header">
+          <h2>Acervo</h2>
+          <button class="primary insert-button" id="insert" type="button">+ Inserir</button>
+        </div>
+        <nav class="categories" aria-label="Categorias do acervo">
+          <button type="button" data-category="personagens" aria-pressed="true">Personagens</button>
+          <button type="button" data-category="cenarios" aria-pressed="false">Cenários</button>
+          <button type="button" data-category="elementos" aria-pressed="false">Elementos</button>
+        </nav>
+        <div class="collection-content">
+        <div class="picker" id="picker">
+          <button type="button" class="character" data-character="severino" aria-pressed="true">
+            <span class="thumb severino"><img alt=""></span>
+            <strong>Severino</strong>
+          </button>
+          <button type="button" class="character" data-character="victor" aria-pressed="false">
+            <span class="thumb victor"><img alt=""></span>
+            <strong>Victor Viana</strong>
+          </button>
+          <button type="button" class="character room-card" data-character="sala-ti" aria-pressed="false" hidden>
+            <span class="thumb sala-ti"><img alt=""></span>
+            <strong>Sala de TI</strong>
+          </button>
+        </div>
+        <p id="empty-category" class="empty-category" hidden>Categoria vazia. Use Inserir para adicionar um arquivo GLB.</p>
+        <div class="details">
+          <h2 id="model-name">Severino</h2>
+          <p id="model-description">Assistente virtual com visor animado e crachá Unimed.</p>
+          <section id="scene-cast" class="motion-panel" aria-label="Personagens no cenário" hidden>
+            <label for="scene-character">Personagens no cenário</label>
+            <div class="motion-controls">
+              <select id="scene-character"></select>
+              <button type="button" class="primary" id="add-scene-character">Adicionar</button>
+            </div>
+            <ul class="scene-cast-list" id="scene-cast-list" hidden></ul>
+            <p class="scene-cast-status" id="scene-cast-status" role="status" hidden></p>
+          </section>
+          <section id="motion-panel" class="motion-panel" aria-label="Animações do Severino" hidden>
+            <label for="motion-select">Animação</label>
+            <div class="motion-controls">
+              <select id="motion-select">
+                <option value="wave">Acenar</option>
+                <option value="walk">Andar</option>
+                <option value="jump">Pular</option>
+                <option value="happy">Alegria</option>
+                <option value="surprise">Surpresa</option>
+                <option value="thinking">Pensativo</option>
+                <option value="celebrate">Comemorar</option>
+              </select>
+              <button type="button" class="primary" id="play-motion">Reproduzir</button>
+            </div>
+            <label class="motion-auto"><input type="checkbox" id="motion-auto"> Animações aleatórias</label>
+          </section>
+          <button type="button" id="wave" class="primary" hidden>Acenar</button>
+          <div class="downloads">
+            <a id="glb-link" download><span>Modelo 3D</span><span>GLB</span></a>
+            <a id="blend-link" download><span>Arquivo editável</span><span>BLEND</span></a>
+          </div>
+        </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+  <dialog id="insert-dialog" aria-labelledby="insert-title">
+    <form id="insert-form">
+      <h2 id="insert-title">Inserir modelo</h2>
+      <label for="insert-category">Categoria</label>
+      <select id="insert-category">
+        <option value="personagens">Personagens</option>
+        <option value="cenarios">Cenários</option>
+        <option value="elementos">Elementos</option>
+      </select>
+      <label for="insert-file">Arquivo GLB</label>
+      <input id="insert-file" type="file" accept=".glb,model/gltf-binary" required>
+      <p>O modelo fica disponível enquanto a página estiver aberta.</p>
+      <p id="insert-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-insert">Cancelar</button>
+        <button type="submit" class="primary" id="confirm-insert">Inserir modelo</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="application/json" id="arquivos-3d">/* GALERIA_ARQUIVOS */</script>
+  <script>/* GALERIA_JS */</script>
+</body>
+</html>
